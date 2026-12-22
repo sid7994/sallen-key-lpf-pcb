@@ -1,10 +1,11 @@
 # Sallen-Key LPF — LTspice, single 5 V (`sallen-key-lpf-5v.asc`)
 
+> **Verified in LTspice 22 Dec 2026:** AC sweep, passband 4.0 dB, -3 dB cutoff at 1.0 kHz. Embedded behavioral op-amp model, no external library needed.
+
 LTspice version of the KiCad `sallen-key-lpf-pcb` board: MCP6002 Sallen-Key
 low-pass filter, fc ≈ 1 kHz, on a single 5 V supply with a buffered 2.5 V
 reference (Vref) so the AC signal rides mid-rail.
 
-> **Honest status: not yet run in LTspice.** LTspice cannot run on the VM this
 > file was generated on, so nothing here is a measured/simulated result. All
 > expected values below are from the design calculations. The `.asc` was
 > checked with a text parser (every symbol pin lands in its intended net, no

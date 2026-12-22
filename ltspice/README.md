@@ -20,7 +20,7 @@ reference (Vref) so the AC signal rides mid-rail.
 
 | Part | Value | Role |
 |---|---|---|
-| U1 | UniversalOpAmp2, `level.2` | filter amplifier (MCP6002 channel 1 stand-in) |
+| U1 | UniversalOpAmp2 (embedded behavioral model) | filter amplifier (MCP6002 channel 1 stand-in) |
 | Ra / Rb | 16 kΩ / 16 kΩ | Sallen-Key series resistors |
 | C1 | 10 nF | feedback cap, output → node between Ra and Rb |
 | C2 | 10 nF | node at Rb/In+ → Vref (AC ground, **not** GND) |
@@ -29,7 +29,7 @@ reference (Vref) so the AC signal rides mid-rail.
 | Rbias | 100 kΩ | input node bias to Vref |
 | Rdiv1 / Rdiv2 | 10 kΩ / 10 kΩ | 5 V divider → Vref_raw = 2.5 V |
 | Cref | 100 nF | Vref_raw → GND filtering |
-| U2 | UniversalOpAmp2, `level.2` | Vref buffer, voltage follower (MCP6002 channel 2) |
+| U2 | UniversalOpAmp2 (embedded behavioral model) | Vref buffer, voltage follower (MCP6002 channel 2) |
 | Vin | `SINE(0 1 500)`, `AC 1` | ±1 Vpk input |
 | V1 | 5 V | single supply |
 | Cdec1 / Cdec2 | 100 nF / 10 µF | supply decoupling |
@@ -69,9 +69,9 @@ reference (Vref) so the AC signal rides mid-rail.
 
 ## Model and component notes
 
-U1/U2 are LTspice's built-in UniversalOpAmp2 (`SpiceModel level.2`,
-`ModelFile UniversalOpamps2.sub`) with parameters nudged toward the MCP6002:
-`Avol=1Meg GBW=1Meg Slew=600k`, `ilimit=25m rail=0 Vos=0`. Approximation of
+U1/U2 are an embedded behavioral UniversalOpAmp2 subckt in the .asc itself
+(no external library needed) with parameters nudged toward the MCP6002:
+`Avol=100k GBW=1Meg Slew=600k`, Vos=0, output clamped 50 mV from the rails. Approximation of
 bandwidth/slew only — **not** a Microchip MCP6002 model; real Vos, bias
 current, and output-swing limits are not shown. At fc ≈ 1 kHz with 1 MHz
 GBW, op-amp bandwidth has negligible effect on fc/Q here.

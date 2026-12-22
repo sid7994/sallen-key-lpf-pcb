@@ -28,7 +28,7 @@ reference (virtual ground) the signal sits on.
 
 ## Verification
 - Single-supply 5 V circuit in `ltspice/` (expected fc ≈ 995 Hz,
-  Q ≈ 0.71; first simulation run pending)
+  Q ≈ 0.71; simulated in LTspice 22 Dec 2026: passband 4.0 dB, -3 dB at 1.0 kHz)
 - KiCad ERC: 0 errors, 0 warnings
 - KiCad DRC: 0 errors, 0 unconnected (2 isolated-copper warnings)
 - Gerber + drill files in `gerbers/`, BOM in `sallen-key-lpf-pcb.csv`

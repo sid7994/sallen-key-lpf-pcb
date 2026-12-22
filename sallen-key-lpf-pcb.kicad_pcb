@@ -2114,7 +2114,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP6002-xMC"
+		(property "Value" "MCP6002-xSN"
 			(at 14.395 -3.56 0)
 			(layer "F.Fab")
 			(uuid "f8247a4a-0652-4d55-ad03-ae576ccf9889")
@@ -4018,7 +4018,7 @@
 		(layer "Edge.Cuts")
 		(uuid "a79748de-4c4d-42ca-942f-a68e9495ed3a")
 	)
-	(gr_text "LPF 1KHz"
+	(gr_text "LPF 1kHz"
 		(at 107.5 99 0)
 		(layer "F.SilkS")
 		(uuid "a34fa0b4-e28b-4e66-96df-d261f5b073bc")
@@ -4042,7 +4042,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "+5V   GND "
+	(gr_text "+5V GND"
 		(at 140.5 133 0)
 		(layer "F.SilkS")
 		(uuid "200c5dbf-e42b-4eae-b52e-3e2835fee730")
@@ -4054,7 +4054,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "OUT\n"
+	(gr_text "OUT"
 		(at 174.3725 116.5 0)
 		(layer "F.SilkS")
 		(uuid "afea04cf-1a5f-425b-9aa4-8be41b61d911")
